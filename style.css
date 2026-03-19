@@ -1,0 +1,360 @@
+/* ===================== SETUP GERAL PARA FLEXBOX (CRUCIAL) ===================== */
+
+html, body {
+    height: 100%;
+    /* Define o overflow globalmente para evitar a barra extra na animação */
+    overflow-x: hidden; 
+}
+
+/* ===================== GLOBAL ===================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #e5e7eb;
+}
+
+/* TÍTULOS ANTIGOS (Mantidos para compatibilidade com o dashboard) */
+.title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    opacity: 0.7;
+    margin-bottom: 2.5rem;
+}
+
+/* TÍTULOS NOVOS E APELATIVOS (Usados no Ecrã de Configuração) */
+.pro-title {
+    font-size: 2.4rem; /* Ligeiramente maior */
+    font-weight: 800; /* Mais bold */
+    margin-bottom: 0.1rem;
+    /* Gradiente mais forte */
+    background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(79, 70, 229, 0.7); /* Sombra intensa */
+}
+
+.pro-subtitle {
+    opacity: 0.95; /* Mais visível */
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    text-align: center;
+    color: #a78bfa; 
+    text-shadow: 0 0 5px rgba(167, 139, 250, 0.5);
+}
+
+/* Error box */
+.error-box {
+    background: rgba(255, 0, 0, 0.15); /* Mais escuro */
+    border: 1px solid #ff0000; /* Borda mais viva */
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+
+/* ===================== FUTURISTIC CARDS (REFORÇADO!) ===================== */
+
+.card {
+    background: rgba(17, 24, 39, 0.6); /* Fundo mais escuro */
+    backdrop-filter: blur(25px); /* Blur mais forte */
+    border: 2px solid rgba(255,255,255,0.15); /* Borda mais grossa */
+    padding: 1.6rem;
+    border-radius: 24px; /* Mais arredondado */
+    transition: 0.35s ease;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03); /* Movimento mais dramático */
+    border-color: #60a5fa; /* Azul de destaque no hover */
+    box-shadow: 0 15px 50px rgba(96, 165, 250, 0.3); /* Sombra mais forte */
+}
+
+.card-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    opacity: 1;
+    font-weight: 700;
+    color: #93c5fd;
+    text-shadow: 0 0 5px rgba(147, 197, 253, 0.5);
+}
+
+
+/* ===================== RECURSOS HOSPITALARES (Cards Secundários) ===================== */
+
+.resource-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08); /* Mais escuro */
+    padding: 10px 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+}
+
+.resource-box:hover {
+    border-color: #60a5fa;
+}
+
+.resource-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    color: #fff; /* Ícone branco */
+}
+
+.resource-label {
+    font-size: 0.75rem; /* Letra menor */
+    opacity: 0.6;
+    margin-bottom: 2px;
+}
+
+.resource-value {
+    font-size: 1.1rem; /* Valor em destaque */
+    font-weight: 700;
+}
+
+
+/* ===================== INPUTS (GLOW EFFECT) ===================== */
+
+.input-label {
+    font-size: 1rem;
+    margin-top: 0.8rem;
+    opacity: 0.95;
+    font-weight: 600;
+}
+
+.input {
+    margin-top: 0.4rem;
+    background: rgba(255,255,255,0.15); /* Fundo mais visível */
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; /* Texto branco */
+    padding: 0.7rem;
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #3b82f6; /* Borda azul clara */
+    background: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.6); /* Efeito glow azul */
+}
+
+.range-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+
+.range {
+    width: 100%;
+    /* Cor de destaque para o range slider */
+    accent-color: #3b82f6; 
+}
+
+
+/* ===================== BUTTONS ===================== */
+
+.start-btn {
+    background: linear-gradient(to right, #3b82f6, #6366f1);
+    padding: 14px 50px;
+    border-radius: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.start-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6);
+}
+
+
+/* ===================== DASHBOARD ===================== */
+
+.dashboard-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, #34d399, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ===================== TIMELINE ===================== */
+
+.timeline {
+    background: rgba(17, 24, 39, 0.8); /* Mais escuro */
+    border-radius: 20px;
+    padding: 1.5rem;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    min-height: 200px; 
+    
+    /* ESSENCIAL: Transforma a Timeline num contêiner Flex para gerir o título e o scroll */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra de scroll minimalista (Aplica-se ao div interior) */
+.timeline::-webkit-scrollbar {
+    width: 8px;
+}
+
+.timeline::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+}
+
+.timeline-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #a5b4fc;
+    flex-shrink: 0; /* Impede que o título seja comprimido */
+}
+
+
+/* ===================== BADGES DE STATUS (FINAL) ===================== */
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 80px;
+    text-transform: uppercase;
+}
+
+.status-available {
+    /* Verde para Livre/Normal/Disponível */
+    background-color: rgba(52, 211, 153, 0.2); 
+    color: #34d399;
+}
+
+.status-busy {
+    /* Amarelo para Ocupado/Em Trânsito/A Entregar */
+    background-color: rgba(251, 191, 36, 0.2); 
+    color: #facc15;
+}
+
+.status-wait {
+    /* Azul/Roxo para Aguardando CNP/A Contactar/Alerta */
+    background-color: rgba(99, 102, 241, 0.2); 
+    color: #a78bfa;
+}
+
+.status-critical, .resource-value.status-critical {
+    /* Vermelho para Colapso/Stock Crítico/Baixa Capacidade (usado em .resource-value e .status-badge) */
+    background-color: rgba(239, 68, 68, 0.3); /* Mais forte */
+    color: #ef4444 !important; /* Forçar cor para o .resource-value */
+    animation: pulse 1s infinite;
+}
+
+/* Animação para estado crítico */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ===================== ANIMATIONS ===================== */
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ===================== CONFIG SCREEN ENHANCEMENTS (APELATIVO!) ===================== */
+
+/* NOVO: Fundo da Grade (Discreto) */
+.background-scan {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    overflow: hidden;
+    
+    /* Padrão de Grade (Discreto) */
+    background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px; 
+    opacity: 0.4; /* Mais visível */
+}
+
+/* Linha de Scanner Animada (MANTIDA MAS INVISÍVEL) */
+.background-scan::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: none; 
+    opacity: 0; 
+    animation: none; 
+}
+
+
+/* Header Decoration */
+.header-decor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -0.5rem; 
+    margin-bottom: 3.5rem; 
+    padding: 0.6rem 0;
+    border-bottom: 2px solid rgba(239, 68, 68, 0.4); /* Borda mais forte */
+    border-top: 2px solid rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); /* Sombra intensa */
+}
+
+/* Card de Destaque (Recursos por Hospital) */
+.highlight-card {
+    border-color: #ef4444; /* Borda vermelha sólida */
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(17, 24, 39, 0.7) 100%);
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); /* Forte glow vermelho */
+}
+
+.highlight-card .card-title {
+    color: #ffcccc; /* Título muito claro */
+}
+
+/* Novo estilo para o range slider */
+.range {
+    accent-color: #ef4444; /* Vermelho/Emergência */
+}

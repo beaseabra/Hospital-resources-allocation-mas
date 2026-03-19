@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação Hospitalar MAS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="static/style.css"> 
+</head>
+
+<body class="bg-gradient-to-b from-[#0a0f1f] to-[#111827] text-gray-200">
+
+<div class="background-scan"></div>
+<div id="app-container" class="container mx-auto max-w-7xl p-6 flex flex-col min-h-screen"> 
+
+    <section id="config-screen" class="fade-in">
+
+        <h1 class="pro-title">
+            <i data-lucide="brain-circuit" class="w-8 h-8 inline mr-3 text-indigo-400"></i>
+            Alocação de Recursos Hospitalares Multi-Agente
+        </h1>
+        <p class="pro-subtitle">Sistema de Resposta a Emergências e Otimização</p>
+        
+        <div class="header-decor">
+            <i data-lucide="flame" class="w-6 h-6 mr-3 text-red-500"></i> 
+            <span class="text-sm font-semibold text-gray-400">CONFIGURAÇÃO INICIAL DO SISTEMA DE ALOCAÇÃO</span>
+            <i data-lucide="flame" class="w-6 h-6 ml-3 text-red-500"></i> 
+        </div>
+        <div id="config-error" class="hidden error-box">
+            <strong>Erro:</strong>
+            <span id="config-error-message"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+            <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="card">
+                    <h2 class="card-title">Parâmetros Globais</h2>
+
+                    <label class="input-label">Duração (segundos)</label>
+                    <input id="sim_duration" type="number" value="60" class="input">
+
+                    <label class="input-label">Nº Ambulâncias</label>
+                    <input id="num_ambulances" type="number" value="2" class="input">
+                    
+                    <label class="input-label">Stock Inicial Fornecedor</label>
+                    <input id="initial_supply_stock" type="number" value="100" class="input">
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Parâmetros da Rede</h2>
+
+                    <label class="input-label">Nº Hospitais</label>
+                    <input id="num_hospitals" type="number" value="3" class="input">
+
+                    <label class="input-label">Nº Doutores</label>
+                    <input id="num_doctors" type="number" value="3" class="input">
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="card highlight-card h-full"> 
+                    <h2 class="card-title">Recursos por Hospital</h2>
+
+                    <label class="range-label">Camas <span id="bedsValue">3</span></label>
+                    <input id="default_beds" type="range" min="1" max="10" value="3" class="range">
+
+                    <label class="range-label">Staff <span id="staffValue">2</span></label>
+                    <input id="default_staff" type="range" min="1" max="5" value="2" class="range">
+
+                    <label class="range-label">Suprimentos <span id="suppliesValue">6</span></label>
+                    <input id="default_supplies" type="range" min="1" max="20" value="6" class="range">
+                </div>
+            </div>
+            </div>
+
+        <div class="text-center mt-6">
+            <button id="start-button" class="start-btn">A conectar ao servidor...</button>
+        </div>
+    </section>
+
+    <section id="dashboard-screen" class="hidden fade-in flex-grow">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full"> 
+            
+            <div class="flex flex-col space-y-6"> 
+                
+                <div id="hospital-cards-container" class="space-y-4"></div>
+                
+                <div class="mt-auto"> 
+                    <div id="supply-cards-container" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+
+                <div id="real-time-metrics" class="card p-4 border border-blue-600 bg-gray-900">
+                    
+                    <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                        <p class="text-lg font-bold text-yellow-400">
+                            ⏰ Tempo: <span id="timeline-display">0s / --s</span>
+                        </p>
+                        <div class="flex flex-col items-end">
+                            <span class="text-xs text-gray-400">Status Rede</span>
+                            <span id="metric-network-status" class="status-badge status-available mt-1">--</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="card-title text-blue-400 mb-3">Indicadores Chave</h2>
+                    
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="p-2 rounded-lg bg-indigo-900/40 border border-indigo-700/50">
+                            <p class="text-xs opacity-70">Ocupação</p>
+                            <span id="metric-occupancy" class="text-xl font-bold text-indigo-400">--</span>%
+                        </div>
+                        <div class="p-2 rounded-lg bg-red-900/40 border border-red-700/50">
+                            <p class="text-xs opacity-70">Emergências</p>
+                            <span id="metric-active-emergencies" class="text-xl font-bold text-red-400">--</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-green-900/40 border border-green-700/50">
+                            <p class="text-xs opacity-70">Livres</p>
+                            <span id="metric-free-ambulances" class="text-xl font-bold text-green-400">--</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-pink-900/40 border border-pink-700/50">
+                            <p class="text-xs opacity-70">Staff Util.</p>
+                            <span id="metric-staff-utilization" class="text-xl font-bold text-pink-400">--</span>%
+                        </div>
+                        <div class="p-2 rounded-lg bg-yellow-900/40 border border-yellow-700/50">
+                            <p class="text-xs opacity-70">Stock Crítico</p>
+                            <span id="metric-critical-stock" class="text-xl font-bold text-yellow-400">--</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-gray-700/40 border border-gray-600/50">
+                            <p class="text-xs opacity-70">Avg. CNP</p>
+                            <span id="metric-avg-cnp-time" class="text-xl font-bold text-gray-300">--</span>s
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="doctor-cards-container" class="space-y-3"></div>
+
+                <div id="ambulance-cards-container" class="space-y-3"></div>
+            </div>
+
+            <div class="flex flex-col space-y-6 h-full">
+
+                <div id="log-timeline-container" class="timeline h-[38rem] overflow-y-auto">
+                    <h3 class="timeline-title">Timeline de Eventos</h3>
+                    <div id="log-timeline" class="space-y-3"></div>
+                </div>
+                
+                <div class="mt-auto">
+                    
+                    <div class="text-right space-y-2 mb-4"> 
+                        <button id="metrics-button" 
+                        class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-xl shadow-lg transition w-full">
+                        Ver Métricas Finais
+                        </button>
+                        
+                        <button id="charts-button" 
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-xl shadow-lg transition w-full">
+                        Ver Gráficos
+                        </button>
+                    </div>
+                    <div class="text-left mt-4"> 
+                        <button id="back-to-config-button" 
+                        class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-xl shadow-lg transition w-full">
+                        <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i>
+                        Voltar para Configuração
+                        </button>
+                    </div>
+                    </div>
+                
+            </div>
+            
+        </div>
+
+    </section>
+
+</div>
+
+<div id="metrics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center z-50">
+    <div class="bg-gray-900 p-8 rounded-2xl w-[80%] max-h-[80vh] overflow-y-auto shadow-2xl border border-purple-600">
+
+        <button class="modal-close text-red-400 float-right text-xl" data-target="metrics-modal">✖</button>
+
+        <h2 class="text-3xl font-bold text-purple-400 mb-6">📊 Métricas da Simulação</h2>
+        <div id="metrics-content" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+    </div>
+</div>
+
+<div id="charts-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center z-50">
+    <div class="bg-gray-900 p-8 rounded-2xl w-[90%] max-h-[90vh] overflow-y-auto shadow-2xl border border-green-600">
+
+        <button class="modal-close text-red-400 float-right text-xl" data-target="charts-modal">✖</button>
+
+        <h2 class="text-3xl font-bold text-green-400 mb-6">📈 Análise Temporal</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="h-96">
+                <h3 class="text-xl mb-2 text-indigo-400">Ocupação (%)</h3>
+                <canvas id="occupancyChart"></canvas>
+            </div>
+
+            <div class="h-96">
+                <h3 class="text-xl mb-2 text-red-400">Chegadas vs Altas</h3>
+                <canvas id="flowChart"></canvas>
+            </div>
+
+            <div class="h-96">
+                <h3 class="text-xl mb-2 text-yellow-400">Taxa de Rejeição (%)</h3>
+                <canvas id="rejectionChart"></canvas>
+            </div>
+
+            <div class="h-96">
+                <h3 class="text-xl mb-2 text-pink-400">Utilização Staff</h3>
+                <canvas id="staffUtilizationChart"></canvas>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>
+
+
+
